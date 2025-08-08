@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Uploader</title>
+</head>
+<body>
+    <h2>Upload Your Resume</h2>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Upload</button>
+    </form>
+
+    <h3>Uploaded Resumes</h3>
+    <ul>
+        {% for resume in resumes %}
+            <li>{{ resume.name }} ({{ resume.email }})
+                {% if resume.file %}
+                    - <a href="{{ resume.file.url }}" download>Download</a>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
